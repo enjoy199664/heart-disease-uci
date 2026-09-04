@@ -1,0 +1,117 @@
+0_verify_data_quality
+
+==============
+- null:
+select 
+countif(age is null) as null_age,
+countif(sex is null) as null_sex,
+countif(dataset is null) as null_dataset,
+countif(cp is null) as null_cp,
+countif(trestbps is null) as null_trestbps,
+countif(chol is null) as null_chol,
+countif(fbs is null) as null_fbs,
+countif(restecg is null) as null_restecg,
+countif(thalch is null) as null_thalch,
+countif(exang is null) as null_exang,
+countif(oldpeak is null) as null_oldpeak,
+countif(slope is null) as null_slope,
+countif(ca is null) as null_ca,
+countif(thal is null) as null_thal,
+countif(num is null) as null_num,
+from `heart-disease-497708.heart_disease.heart_disease_raw`
+
+# age 0개
+# sex 0개
+# dataset 0개
+# cp 0개
+# trestbps 59개
+# chol 30개
+# fbs 90개
+# restecg 2개
+# thalch 55개
+# exang 55개
+# oldpeak 62개
+# slope 309개
+# ca 611개
+# thal 486개
+# num 0개
+
+============================================================
+- slope, ca, thal (결측치 심각) 컬럼의 결측치를 전부 제거 이후 결측치 개수 재확인
+with dummy as (select
+*
+from `heart-disease-497708.heart_disease.heart_disease_raw`
+where (thal is not null and ca is not null and slope is not null))
+
+select 
+countif(age is null) as null_age,
+countif(sex is null) as null_sex,
+countif(dataset is null) as null_dataset,
+countif(cp is null) as null_cp,
+countif(trestbps is null) as null_trestbps,
+countif(chol is null) as null_chol,
+countif(fbs is null) as null_fbs,
+countif(restecg is null) as null_restecg,
+countif(thalch is null) as null_thalch,
+countif(exang is null) as null_exang,
+countif(oldpeak is null) as null_oldpeak,
+countif(slope is null) as null_slope,
+countif(ca is null) as null_ca,
+countif(thal is null) as null_thal,
+countif(num is null) as null_num
+from dummy
+# 모든 컬럼 결측치 0, 대신 데이터가 299개로 감소 (데이터 신뢰도와 학습 데이터 개수의 트레이드 오프)  
+
+
+==============================
+- invalid value (결측치 심각 컬럼 결측치 제거 전): 
+
+select 
+countif(age <= 0) as age_outlier,
+countif(trestbps <= 0) as trestbps_outlier,
+countif(chol <= 0) as chol_outlier,
+countif(thalch <= 0) as thalch_outlier,
+countif(oldpeak < 0) as oldpeak_outlier,
+countif(ca < 0) as ca_outlier,
+countif(num < 0) as num_outlier,
+from `heart-disease-497708.heart_disease.heart_disease_raw`
+# trestbps 1개 
+# chol 172개
+# oldpeak 12개 
+# **특정 이상값은 이상치 탐지 (Isolation forest, Autoencoder, Dbscan) 과정에서 별도 추출**
+
+==============================
+- invalid value (일부 결측치 심각 컬럼 결측치 제거 이후)
+
+with dummy as (select
+*
+from `heart-disease-497708.heart_disease.heart_disease_raw`
+where (thal is not null and ca is not null and slope is not null))
+
+select 
+countif(age <= 0) as age_outlier,
+countif(trestbps <= 0) as trestbps_outlier,
+countif(chol <= 0) as chol_outlier,
+countif(thalch <= 0) as thalch_outlier,
+countif(oldpeak < 0) as oldpeak_outlier,
+countif(ca < 0) as ca_outlier,
+countif(num < 0) as num_outlier,
+from dummy
+# 말이 안되는 값 (예: 혈압 0 등)이 없어짐
+
+================================
+- duplication (결측치 심각 컬럼 결측치 제거 전)
+
+select 
+age, sex, dataset, cp, trestbps, chol, fbs, restecg,
+thalch, exang, oldpeak, slope, ca, thal, num,
+
+
+from `heart-disease-497708.heart_disease.heart_disease_raw`
+
+group by age, sex, dataset, cp, trestbps, chol, fbs, restecg,
+thalch, exang, oldpeak, slope, ca, thal, num
+
+having count(*) > 1
+
+# 행 두개 -> 파이썬 df.drop_duplicates(keep='first')로 처리

@@ -1,0 +1,15 @@
+1_create_target
+drop table if exist `heart-disease-497708.heart_disease.target_df`; 
+create table `heart-disease-497708.heart_disease.target_df` as 
+
+select
+id, age, sex, dataset, cp, trestbps, 
+chol, fbs, restecg, thalch, exang, oldpeak,
+slope, ca, thal,
+
+case
+when num = 0 then 0
+else 1 
+end as has_disease
+
+from `heart-disease-497708.heart_disease.heart_disease_raw`

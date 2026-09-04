@@ -1,0 +1,21 @@
+# 데이터
+data/*.csv
+data/*.parquet
+데이터/
+
+# 학습된 모델 (docker/model_pipeline.pkl은 배포에 필요하므로 제외 대상 아님)
+model/
+model/*.pkl
+model/*.joblib
+
+# mlflow
+*.db
+mlruns/
+
+# 파이썬
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 환경변수
+.env
