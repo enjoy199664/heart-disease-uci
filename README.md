@@ -1,6 +1,7 @@
+(완료일 2026/07/26)
 # Heart Disease Prediction
 
-임상 변수를 바탕으로 심장질환 여부를 예측하는 모델을 만들고, Docker로 배포까지 진행한 프로젝트. 별도로 학습한 이상치 탐지 모델 3종(Isolation Forest, DBSCAN, Autoencoder)의 합의 점수를 기반으로 이상치를 정의하고, 제거 전/후 모델 성능 차이를 비교했다.
+임상 변수를 바탕으로 심장질환 여부를 예측하는 모델을 구축하는 데 있어, 이상치 포함 여부가 모델 성능에 차이를 주는 지 확인한 프로젝트. 별도로 학습한 이상치 탐지 모델 3종(Isolation Forest, DBSCAN, Autoencoder)의 합의 점수를 기반으로 이상치를 정의하고, 제거 전/후 모델 성능 차이를 비교. 
 
 > 세부 EDA 과정, 변수별 통계 검정 결과, 병원별 비교 등 상세 내용은 [docs/DETAILED_ANALYSIS.md](docs/DETAILED_ANALYSIS.md) 참고
 
@@ -16,7 +17,7 @@
 | ROC-AUC | 0.85 |
 
 - 4개 병원(Cleveland, Hungary, Switzerland, VA Long Beach) 데이터를 통합해 학습한 XGBoost 모델이 Cleveland 단독 학습 대비 AUC·F1 모두 소폭 우위 (AUC +0.011, F1 +0.0545)
-- Isolation Forest·DBSCAN·Autoencoder 합의 기반 이상치(56개) 제거는 Recall을 오히려 약 0.007 낮춰, 이번 데이터에서는 이상치 제거가 성능 개선으로 이어지지 않음
+- Isolation Forest·DBSCAN·Autoencoder 합의 기반 이상치(56개) 제거는 Recall을 오히려 약 0.007 낮춰, 이번 데이터에서는 이상치 제거가 성능 개선으로 이어지지 않음. 
 - Test 기준 오분류율 약 19%(184명 중 35명), 이 중 FN 40% / FP 60%
 - SHAP 기준 cp(흉통 유형), slope, thal, dataset, ca 등이 예측에 가장 크게 기여
 
