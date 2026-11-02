@@ -7,6 +7,14 @@
 
 ---
 
+## FastAPI 체험 가능 (무료 서버라 첫 접속 시 1분 정도 걸릴 수 있음)
+- 링크: [API 직접 테스트 해보기](https://heart-disease-uci.onrender.com) 
+- 입력변수는 브라우저 창 맨 아래에 'PatientInput'을 참고 바랍니다. 
+- 데이터 변수 뜻은  [docs/DETAILED_ANALYSIS.md](docs/DETAILED_ANALYSIS.md)에 적혀 있습니다. 
+- exang 변수는 True/False 값을 받습니다. 
+
+- 한계점: 학습 데이터가 미국 임상 데이터인점과 오래전 데이터로 학습 되었기 때문에 실제 심장질환 여부 예측에 못미더운 점이 있습니다. 
+
 ## 핵심 결과
 
 | 지표 | 값 |
