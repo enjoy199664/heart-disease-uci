@@ -8,7 +8,7 @@
 ---
 
 ## FastAPI 체험 가능 (무료 서버라 첫 접속 시 1분 정도 걸릴 수 있음)
-- 링크: [API 직접 테스트 해보기](https://heart-disease-uci.onrender/docs) 
+- 링크: [API 직접 테스트 해보기](https://heart-disease-uci.onrender.com/docs) 
 - 입력변수는 브라우저 창 맨 아래에 'PatientInput'을 참고 바랍니다. 
 - 데이터 변수 뜻은  [docs/DETAILED_ANALYSIS.md](docs/DETAILED_ANALYSIS.md)에 적혀 있습니다. 
 - exang 변수는 True/False 값을 받습니다. 
